@@ -1,6 +1,21 @@
 # AXIOM · 离线任务编排实验台
 
+![AXIOM](showcase/cover.svg)
+
+[English](README.en.md) · [架构、开发与路线图](DEVELOPMENT.md) · [自动测试](https://github.com/wenjun-uni/axiom-local/actions/workflows/checks.yml) · [操作动图](showcase/demo.gif) · [发布版本](https://github.com/wenjun-uni/axiom-local/releases)
+
 把一个工作流画成任务图，调整并发数和失败条件，观察哪些节点会等待、重试或恢复。AXIOM 用确定性模拟器生成文本和耗时指标，适合学习有向无环图调度与检查点恢复。全程在本机执行，不需要 API 密钥或第三方运行时包。
+
+![AXIOM · 示例画面](showcase/preview.png)
+
+<details>
+<summary>展开查看实际操作</summary>
+
+尝试一轮六节点调度并查看输出。
+
+![展开查看实际操作](showcase/demo.gif)
+
+</details>
 
 ## 安装与启动
 
@@ -39,3 +54,11 @@ npm test
 ```
 
 测试覆盖环路检测、互斥、失败分支重试、暂停与取消、重复提交和服务重启。中断测试在隔离的临时目录中启动并终止自己的子进程，建议使用支持 POSIX 信号的系统。
+
+## 相关项目
+
+[Swarm OS](https://github.com/wenjun-uni/swarm-os) · [Learn by Building](https://github.com/wenjun-uni/learn-by-building) · [作品目录](https://github.com/wenjun-uni/wenjun-uni)
+
+## 许可范围
+
+本项目的原创代码采用 [MIT 许可](LICENSE)。上游代码、第三方数据、素材和商标分别遵循原有条款。
