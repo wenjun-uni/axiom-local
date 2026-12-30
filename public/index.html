@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101113" />
+    <title>AXIOM · 智能任务调度</title>
+    <link rel="icon" href="/axiom.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong class="brand"
+        ><svg width="34" height="30" viewBox="0 0 34 30" fill="currentColor">
+          <path d="M0 28 14.2 2h6.2L6.3 28Zm10.1 0L22.3 5.6 34 28h-6.5l-5.4-10.5-2.6 4.8h4.2l2.9 5.7Z" /></svg
+        >AXIOM</strong
+      >
+      <i></i><button id="rename" title="重命名工作流"><span id="name"></span><b data-i="pen"></b></button
+      ><span id="saved" title="已保存至本地 SQLite" data-i="cloud"></span>
+      <div class="push"></div>
+      <button data-i="history" title="运行历史" id="history"></button><i></i>
+      <div id="actions"></div>
+    </header>
+    <main id="canvas">
+      <div id="world">
+        <svg id="wires"></svg>
+        <div id="nodes"></div>
+      </div>
+      <div class="tools floating">
+        <button id="cursor" class="on" title="选择 (V)" data-i="cursor"></button
+        ><button id="hand" title="平移 (H 或按住空格)" data-i="hand"></button> <i></i
+        ><button id="add"><b data-i="plus"></b>添加节点<b data-i="down"></b></button> <i></i
+        ><button id="undo" title="撤销 (⌘ Z)" data-i="undo"></button
+        ><button id="redo" title="重做 (⇧ ⌘ Z)" data-i="redo"></button>
+      </div>
+      <div class="limit floating">
+        <button id="limit" title="最大并行任务数">
+          <b data-i="layers"></b>并发上限 <strong></strong><b data-i="down"></b>
+        </button>
+      </div>
+      <div class="zoom floating">
+        <button data-i="minus" title="缩小" id="out"></button><button title="重置为 100%" id="scale"></button
+        ><button data-i="plus" title="放大" id="in"></button><i></i
+        ><button id="fit" title="适应画布 (F)" data-i="fit"></button>
+      </div>
+      <div id="mini" title="点击定位"><svg></svg></div>
+      <div id="notice" role="status"></div>
+    </main>
+    <footer>
+      <div id="grip"></div>
+      <section id="console">
+        <div class="bar">
+          <button id="logs" class="tab active"><b data-i="terminal"></b>执行日志</button>
+          <button id="results" class="tab"><b data-i="box"></b>运行结果</button>
+          <div class="push"></div>
+          <button id="filter"><b data-i="filter"></b><span>全部级别</span><b data-i="down"></b></button>
+          <button id="copy" title="复制当前内容" data-i="copy"></button>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <section id="monitor">
+        <div class="bar">
+          <b data-i="pulse"></b>性能监控
+          <div class="push"></div>
+          <small id="live"></small><button id="collapse" title="折叠面板" data-i="down"></button>
+        </div>
+        <div id="stats"></div>
+        <div id="plot">
+          <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 400 80"></svg>
+        </div>
+      </section>
+    </footer>
+    <div id="popup" hidden></div>
+    <dialog></dialog>
+  </body>
+</html>
